@@ -2,6 +2,8 @@
 E-T-A 배치 최적화 — 세 가지 목적함수
 2026.11
 
+(v1 — 기존 optimize.py 그대로. 버전 기록을 위해 이름만 바꿨다.)
+
 Dayama, Shiripour, Oulasvirta, Ivanko, Karrenbauer (2020)
 "Foraging-based Optimization of Menu Systems" (arXiv:2005.01292) 의 틀을 우리 문제로 옮긴 것.
 
@@ -16,8 +18,8 @@ Dayama, Shiripour, Oulasvirta, Ivanko, Karrenbauer (2020)
   L2  두 갈래 목적   L1 − λa·Σ A_ik·근접(j,l)·x_ij·x_kl        (논문 Eq.1 의 변형, QAP)
   L3  포리징        가시권을 patch 로 보고 sample–discard–explore 비용을 합산 (논문 Eq.2 의 변형)
 
-  python optimize.py                 세 목적함수를 모두 풀어 비교
-  python optimize.py --cols 15       가려진 열까지 포함한 전체 격자
+  python optimize_v1.py              세 목적함수를 모두 풀어 비교
+  python optimize_v1.py --cols 15    가려진 열까지 포함한 전체 격자
 """
 import argparse
 import numpy as np
@@ -166,11 +168,11 @@ def show(sol, pos, names, ncols, title):
         print(f'    {"":^{WINDOW*10}}  ┊ ← 여기부터 스크롤해야 보임')
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--cols', type=int, default=5, help='열 수 (5=보이는 범위만, 15=전체 격자)')
     ap.add_argument('--lam', type=float, default=4.0, help='L2 의 연관 가중치')
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
 
     pos = make_grid(a.cols); npos = len(pos)
     names = ['메이크업','스킨케어','뷰티소품','바디케어','마스크팩',
