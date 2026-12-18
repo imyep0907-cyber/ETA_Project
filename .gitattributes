@@ -1,0 +1,15 @@
+# 줄바꿈을 LF 로 고정한다.
+# 윈도우와 리눅스에서 번갈아 커밋하면 내용 변화 없이 전체 파일이
+# "수정됨"으로 잡히는 일이 생긴다. 이를 막는다.
+* text=auto eol=lf
+
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.pdf  binary
+*.xlsx binary
+*.pptx binary
+*.docx binary
+*.zip  binary
+*.avi  binary
+*.mp4  binary
